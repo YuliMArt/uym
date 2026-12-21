@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -347,10 +348,12 @@
     }
 
     @keyframes pulseText {
+
       0%,
       100% {
         opacity: 0.72;
       }
+
       50% {
         opacity: 1;
       }
@@ -459,7 +462,7 @@
       z-index: 1;
     }
 
-    .card > *:not(.botanical-corner):not(.botanical-side-right) {
+    .card>*:not(.botanical-corner):not(.botanical-side-right) {
       position: relative;
       z-index: 2;
     }
@@ -796,10 +799,12 @@
     }
 
     @keyframes heartbeat {
+
       0%,
       100% {
         transform: scale(1);
       }
+
       50% {
         transform: scale(1.1);
       }
@@ -1078,6 +1083,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- PÉTALOS Y HOJAS FLOTANTES -->
@@ -1487,7 +1493,8 @@
           <circle cx="110" cy="15" r="2.4" fill="#F0D699" />
         </svg>
       </div>
-      <p class="editorial-serif" style="font-size: 18px; font-weight: 600; color: var(--text-muted); margin-bottom: 14px;">
+      <p class="editorial-serif"
+        style="font-size: 18px; font-weight: 600; color: var(--text-muted); margin-bottom: 14px;">
         Cada instante juntos nos ha traído hasta este gran día.
       </p>
 
@@ -1626,12 +1633,14 @@
       </p>
 
       <div class="qr-box">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=2F4D4D&data=https://docs.google.com/forms/d/e/1FAIpQLSeIR0neiPcEpCHKnttzQdxLvFmuygREPFKFjWSh94h_EgjInQ/viewform?usp=publish-editor"
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=2F4D4D&data=https://docs.google.com/forms/d/e/1FAIpQLSeIR0neiPcEpCHKnttzQdxLvFmuygREPFKFjWSh94h_EgjInQ/viewform?usp=publish-editor"
           alt="QR Álbum Fotos">
       </div>
 
       <br>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeIR0neiPcEpCHKnttzQdxLvFmuygREPFKFjWSh94h_EgjInQ/viewform?usp=publish-editor" target="_blank" class="btn btn-outline">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeIR0neiPcEpCHKnttzQdxLvFmuygREPFKFjWSh94h_EgjInQ/viewform?usp=publish-editor"
+        target="_blank" class="btn btn-outline">
         <i class="fa-solid fa-camera-retro"></i> Subir Fotos o Videos
       </a>
     </div>
@@ -1639,9 +1648,11 @@
     <!-- FOOTER -->
     <div class="footer">
       <p class="cursive" style="font-size: 1.95rem; margin-bottom: 4px;">
-        <span class="groom-name" style="font-family: 'Great Vibes', cursive; font-size: 2.1rem; font-weight: 400;">Ubaldi</span>
+        <span class="groom-name"
+          style="font-family: 'Great Vibes', cursive; font-size: 2.1rem; font-weight: 400;">Ubaldi</span>
         <span style="color: var(--gold-dark);">&amp;</span>
-        <span class="bride-name" style="font-family: 'Great Vibes', cursive; font-size: 2.1rem; font-weight: 400;">María Del Carmen</span>
+        <span class="bride-name" style="font-family: 'Great Vibes', cursive; font-size: 2.1rem; font-weight: 400;">María
+          Del Carmen</span>
       </p>
       <p>10 • 04 • 2027 • Maravatío, Michoacán</p>
     </div>
@@ -1652,7 +1663,8 @@
   <div class="modal-overlay" id="rsvpModal">
     <div class="modal-box">
       <div class="script-title" style="font-size: 2.2rem;">Confirmar Pases</div>
-      <p style="font-size: 12.5px; color: var(--text-muted); font-weight: 500; margin-bottom: 12px;">Completa tus datos para enviar tu
+      <p style="font-size: 12.5px; color: var(--text-muted); font-weight: 500; margin-bottom: 12px;">Completa tus datos
+        para enviar tu
         confirmación</p>
 
       <div class="form-group">
@@ -1732,7 +1744,7 @@
     document.getElementById('sendRsvp').onclick = () => {
       const name = document.getElementById('guestName').value.trim() || 'Invitado';
       const passes = document.getElementById('passCount').value;
-      const phone = '5214471168470';
+      const phone = '5214471534944';
       const rawText = `¡Hola! Confirmamos nuestra asistencia a la boda de Ubaldi y María Del Carmen.\n\n*Nombre:* ${name}\n*Pases:* ${passes}`;
       window.open(`https://wa.me/${phone}?text=${encodeURIComponent(rawText)}`, '_blank');
       rsvpModal.classList.remove('active');
@@ -1804,4 +1816,5 @@
     drawLeaves();
   </script>
 </body>
+
 </html>
