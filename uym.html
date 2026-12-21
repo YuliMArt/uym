@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boda de Ubaldi & Mari</title>
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      /* Paleta extraída */
+      --pal-champagne: #F0D699;
+      --pal-champagne-dark: #B59245;
+      --pal-olive: #899E51;
+      --pal-olive-text: #4F6120;
+      --pal-forest: #4B7550;
+      --pal-forest-text: #2F5234;
+      --pal-pine: #2F4D4D;
+
+      --sage: var(--pal-forest);
+      --sage-dark: var(--pal-pine);
+      --sage-deep: #1E3434;
+      --sage-light: #EBF0EC;
+      --bg-cream: #F7F4EC;
+      --card-white: #FCFBF7;
+      --gold-accent: var(--pal-champagne);
+      --gold-dark: var(--pal-champagne-dark);
+      --text-dark: var(--pal-pine);
+      --text-muted: #3D5656;
+      --border-sage: rgba(47, 77, 77, 0.26);
+      --shadow: 0 14px 38px rgba(47, 77, 77, 0.14);
+
+      /* Textura mármol (cambia la URL a tu carpeta de imágenes) */
+      --marble-bg-url: url('https://img.magnific.com/fotos-premium/fondo-textura-marmol_38679-1053.jpg?semt=ais_hybrid&w=740&q=80');
+
+      /* Colores diferenciados Novio (Oliva) y Novia (Bosque) */
+      --bride-green: var(--pal-forest);
+      --bride-green-dark: var(--pal-forest-text);
+      --bride-badge-bg: rgba(75, 117, 80, 0.11);
+      --bride-badge-border: rgba(75, 117, 80, 0.36);
+
+      --groom-green: var(--pal-olive);
+      --groom-green-dark: var(--pal-olive-text);
+      --groom-badge-bg: rgba(137, 158, 81, 0.15);
+      --groom-badge-border: rgba(137, 158, 81, 0.44);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+      /* Fondo de mármol suave con tinte crema/oliva */
+      background-image:
+        linear-gradient(rgba(247, 244, 236, 0.68), rgba(247, 244, 236, 0.76)),
+        var(--marble-bg-url),
+        radial-gradient(rgba(75, 117, 80, 0.10) 1px, transparent 1px);
+      background-size: 100% 100%, 420px auto, 26px 26px;
+      background-attachment: fixed;
+    }
+
+    /* CANVAS PÉTALOS Y HOJAS */
+    #petalCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    h1,
+    h2,
+    h3,
+    .serif {
+      font-family: 'Cinzel', serif;
+    }
+
+    .editorial-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .cursive {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+    }
+
+    /* Colores distintivos Novio y Novia */
+    .groom-name {
+      color: var(--groom-green-dark);
+    }
+
+    .bride-name {
+      color: var(--bride-green-dark);
+    }
+
+    .couple-names-block {
+      margin: 18px auto 6px;
+      text-align: center;
+    }
+
+    .couple-script-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.5rem, 8.5vw, 3.35rem);
+      line-height: 1.12;
+      font-weight: 400;
+    }
+
+    .couple-divider-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 6px auto;
+      max-width: 240px;
+    }
+
+    .couple-divider-line::before,
+    .couple-divider-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dark), transparent);
+      position: relative;
+    }
+
+    .couple-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.85rem;
+      color: var(--gold-dark);
+      line-height: 1;
+    }
+
+    /* =========================================
+       SOBRE ANIMADO INICIAL
+       ========================================= */
+    .envelope-screen {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at center, rgba(252, 251, 247, 0.85) 0%, rgba(244, 240, 230, 0.92) 72%, rgba(228, 236, 229, 0.96) 100%),
+        var(--marble-bg-url);
+      background-size: 100% 100%, 420px auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 1s ease-out, visibility 1s;
+      padding: 24px 16px;
+    }
+
+    .envelope-top-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 3.8vw, 1.32rem);
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: var(--text-dark);
+      text-align: center;
+      line-height: 1.55;
+      margin-bottom: 26px;
+      max-width: 390px;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(370px, 92vw);
+      height: 245px;
+      background: linear-gradient(155deg, #4B7550 0%, #3B5E40 55%, #2F4D4D 100%);
+      border-radius: 6px;
+      box-shadow: 0 24px 48px rgba(47, 77, 77, 0.28), 0 4px 12px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      perspective: 1100px;
+      overflow: visible;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-wrapper:hover {
+      transform: translateY(-3px);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .envelope-pocket::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0.08) 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+    }
+
+    .envelope-pocket::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.1) 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+
+    .envelope-bottom-fold {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #436948 0%, #2F4D4D 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-radius: 0 0 6px 6px;
+      z-index: 2;
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.08);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 152px;
+      background: linear-gradient(180deg, #56825B 0%, #3F6344 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      filter: drop-shadow(0 6px 8px rgba(30, 52, 52, 0.3));
+    }
+
+    .envelope-names-on-flap {
+      position: absolute;
+      top: 26px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.75rem, 6.2vw, 2.15rem);
+      color: #FFFDF8;
+      text-shadow: 0 2px 6px rgba(30, 52, 52, 0.35);
+      z-index: 4;
+      pointer-events: none;
+      padding: 0 18px;
+      transition: opacity 0.35s ease;
+    }
+
+    .floral-bottom-left {
+      position: absolute;
+      bottom: -8px;
+      left: -14px;
+      width: 145px;
+      height: 185px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(30, 52, 52, 0.24));
+      transition: opacity 0.35s ease, transform 0.4s ease;
+    }
+
+    .floral-top-right {
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      width: 120px;
+      height: 135px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(30, 52, 52, 0.24));
+      transition: opacity 0.35s ease, transform 0.4s ease;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 116px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 64px;
+      height: 64px;
+      background: radial-gradient(circle at 32% 28%, #F6E2AE 0%, #F0D699 52%, #B59245 100%);
+      border-radius: 52% 48% 51% 49% / 49% 52% 48% 51%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--pal-pine);
+      text-shadow: 0 1px 0 rgba(255, 248, 224, 0.7);
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow:
+        0 8px 16px rgba(30, 52, 52, 0.38),
+        inset 0 2px 4px rgba(255, 248, 224, 0.6),
+        inset 0 -3px 6px rgba(130, 102, 42, 0.5);
+      z-index: 6;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(47, 77, 77, 0.35);
+      box-shadow: inset 0 1px 2px rgba(255, 248, 224, 0.5);
+    }
+
+    .envelope-wrapper:hover .wax-seal {
+      transform: translateX(-50%) scale(1.08);
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .wax-seal,
+    .envelope-wrapper.open .envelope-names-on-flap,
+    .envelope-wrapper.open .floral-bottom-left,
+    .envelope-wrapper.open .floral-top-right {
+      opacity: 0;
+    }
+
+    .envelope-bottom-cta {
+      margin-top: 28px;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.88rem, 3.2vw, 1.05rem);
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: var(--text-dark);
+      text-align: center;
+      animation: pulseText 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseText {
+      0%,
+      100% {
+        opacity: 0.72;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* BOTÓN MÚSICA */
+    .music-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      background: var(--pal-pine);
+      color: #FFFDF8;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(47, 77, 77, 0.28);
+      cursor: pointer;
+      z-index: 1000;
+      border: 2px solid var(--pal-champagne);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .music-btn:hover {
+      background: var(--pal-forest);
+      transform: scale(1.06);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .container.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* TARJETAS CON FONDO DE MÁRMOL SUAVE */
+    .card {
+      background-color: var(--card-white);
+      background-image:
+        linear-gradient(rgba(252, 251, 247, 0.84), rgba(252, 251, 247, 0.88)),
+        var(--marble-bg-url),
+        radial-gradient(circle at 8% 10%, rgba(137, 158, 81, 0.08) 0%, transparent 35%),
+        radial-gradient(circle at 92% 88%, rgba(75, 117, 80, 0.09) 0%, transparent 38%);
+      background-size: 100% 100%, 420px auto, 100% 100%, 100% 100%;
+      border: 1px solid var(--border-sage);
+      border-radius: 18px;
+      padding: 38px 24px;
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border: 1px solid rgba(75, 117, 80, 0.22);
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .botanical-corner {
+      position: absolute;
+      width: 122px;
+      height: 122px;
+      pointer-events: none;
+      opacity: 0.42;
+      color: var(--pal-forest);
+      z-index: 1;
+    }
+
+    .botanical-top-right {
+      top: -6px;
+      right: -6px;
+    }
+
+    .botanical-bottom-left {
+      bottom: -6px;
+      left: -6px;
+      transform: rotate(180deg);
+    }
+
+    .botanical-side-right {
+      position: absolute;
+      top: 34%;
+      right: -14px;
+      width: 96px;
+      height: 170px;
+      pointer-events: none;
+      opacity: 0.34;
+      z-index: 1;
+    }
+
+    .card > *:not(.botanical-corner):not(.botanical-side-right) {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* TIPOGRAFÍA Y TÍTULOS */
+    .subtitle {
+      color: var(--pal-forest-text);
+      letter-spacing: 3.5px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.65rem;
+      color: var(--pal-pine);
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 10px 0 18px;
+      color: var(--pal-forest);
+      font-size: 13px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      width: 45px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--pal-forest), transparent);
+    }
+
+    .verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--text-dark);
+      font-size: 18.5px;
+      line-height: 1.65;
+      margin: 14px 8px 18px;
+    }
+
+    /* =========================================
+       DECORACIÓN DE FOTOS Y ARREGLOS FLORALES
+       ========================================= */
+    .hero-photo-stage {
+      position: relative;
+      width: 100%;
+      max-width: 330px;
+      margin: 0 auto 18px;
+      padding: 10px;
+    }
+
+    .hero-photo-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1.5px solid var(--gold-dark);
+      border-radius: 170px 170px 22px 22px;
+      pointer-events: none;
+    }
+
+    .hero-leaf-accent {
+      position: absolute;
+      bottom: 14px;
+      left: -6px;
+      width: 74px;
+      height: 74px;
+      opacity: 0.65;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .photo-leaf-badge {
+      position: absolute;
+      top: 12px;
+      right: 4px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--pal-champagne);
+      border: 1.5px solid var(--gold-dark);
+      color: var(--pal-pine);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(47, 77, 77, 0.16);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      border-radius: 158px 158px 14px 14px;
+      overflow: hidden;
+      border: 4px solid var(--sage-light);
+      box-shadow: 0 12px 26px rgba(47, 77, 77, 0.2);
+      aspect-ratio: 4 / 5;
+      background: var(--sage-light);
+    }
+
+    .hero-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 150px 150px 8px 8px;
+      border: 1px solid rgba(240, 214, 153, 0.75);
+      pointer-events: none;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-photo-stage:hover .hero-photo-frame img {
+      transform: scale(1.03);
+    }
+
+    .gallery-header-floral {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 14px;
+      margin-top: 20px;
+      padding: 8px 4px;
+    }
+
+    .polaroid-card {
+      position: relative;
+      background: #FFFDF9;
+      padding: 8px 8px 28px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(47, 77, 77, 0.28);
+      box-shadow: 0 8px 20px rgba(47, 77, 77, 0.14);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      overflow: visible;
+    }
+
+    .polaroid-card::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 56px;
+      height: 14px;
+      background: rgba(240, 214, 153, 0.72);
+      border-left: 1px dashed rgba(47, 77, 77, 0.45);
+      border-right: 1px dashed rgba(47, 77, 77, 0.45);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .polaroid-card::after {
+      content: '';
+      position: absolute;
+      bottom: 24px;
+      right: 4px;
+      width: 14px;
+      height: 14px;
+      border-right: 2px solid var(--gold-dark);
+      border-bottom: 2px solid var(--gold-dark);
+      border-radius: 0 0 4px 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .card-floral-spray {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 5px rgba(47, 77, 77, 0.18));
+      transition: transform 0.35s ease;
+    }
+
+    .card-floral-spray.spray-tl {
+      top: -12px;
+      left: -12px;
+    }
+
+    .card-floral-spray.spray-br {
+      bottom: 12px;
+      right: -12px;
+      transform: rotate(180deg);
+    }
+
+    .polaroid-card:nth-child(odd) {
+      transform: rotate(-1.5deg);
+    }
+
+    .polaroid-card:nth-child(even) {
+      transform: rotate(1.5deg);
+    }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-3px);
+      box-shadow: 0 12px 24px rgba(47, 77, 77, 0.2);
+      z-index: 6;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      border: 2px solid var(--sage-light);
+      background: var(--sage-light);
+    }
+
+    .photo-card::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(240, 214, 153, 0.65);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .polaroid-card:hover .photo-card img {
+      transform: scale(1.04);
+    }
+
+    .polaroid-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.4rem;
+      color: var(--pal-pine);
+      margin-top: 8px;
+      line-height: 1.05;
+    }
+
+    .polaroid-sub {
+      font-family: 'Cinzel', serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
+    /* =========================================
+       CALENDARIO MENSUAL (RESERVA LA FECHA)
+       ========================================= */
+    .calendar-month {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      letter-spacing: 3px;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px 2px;
+      max-width: 360px;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .cal-weekday {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--pal-forest-text);
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-sage);
+      margin-bottom: 4px;
+    }
+
+    .cal-day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17.5px;
+      font-weight: 600;
+      color: var(--text-dark);
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .cal-day.empty {
+      visibility: hidden;
+    }
+
+    .cal-day.wedding-day {
+      color: #FFFDF8;
+      font-weight: 700;
+      font-size: 16px;
+      z-index: 1;
+    }
+
+    .cal-day.wedding-day svg {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      fill: var(--pal-forest);
+      z-index: -1;
+      animation: heartbeat 2.2s infinite ease-in-out;
+      filter: drop-shadow(0 3px 6px rgba(47, 77, 77, 0.32));
+    }
+
+    @keyframes heartbeat {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    /* CONTADOR REGRESIVO */
+    .timer-wrapper {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border-sage);
+    }
+
+    .timer-caption {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem;
+      color: var(--pal-pine);
+      margin-bottom: 12px;
+    }
+
+    .timer-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .time-block {
+      background: var(--sage-light);
+      border: 1px solid var(--border-sage);
+      padding: 10px 8px;
+      border-radius: 10px;
+      min-width: 66px;
+    }
+
+    .time-number {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--pal-pine);
+      font-family: 'Cinzel', serif;
+    }
+
+    .time-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* FAMILIA DIFERENCIADA POR PALETA */
+    .family-block {
+      margin: 14px auto;
+      padding: 15px 16px;
+      border-radius: 12px;
+      max-width: 390px;
+    }
+
+    .family-block.bride-side {
+      background: var(--bride-badge-bg);
+      border: 1px solid var(--bride-badge-border);
+    }
+
+    .family-block.groom-side {
+      background: var(--groom-badge-bg);
+      border: 1px solid var(--groom-badge-border);
+    }
+
+    .family-group-label {
+      font-weight: 700;
+      font-size: 11.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bride-side .family-group-label {
+      color: var(--bride-green-dark);
+    }
+
+    .groom-side .family-group-label {
+      color: var(--groom-green-dark);
+    }
+
+    .names-list {
+      list-style: none;
+      margin: 6px 0 2px;
+    }
+
+    .names-list li {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19.5px;
+      font-weight: 700;
+      margin: 4px 0;
+    }
+
+    .bride-side .names-list li {
+      color: var(--bride-green-dark);
+    }
+
+    .groom-side .names-list li {
+      color: var(--groom-green-dark);
+    }
+
+    /* ICONOS LINEALES SVG */
+    .line-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    /* ITINERARIO */
+    .event-item {
+      margin-bottom: 26px;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed var(--border-sage);
+    }
+
+    .event-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .event-title-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.15rem;
+      color: var(--pal-pine);
+      margin-bottom: 4px;
+    }
+
+    .event-place {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .event-time {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--pal-pine);
+      color: #FFFDF8;
+      text-decoration: none;
+      padding: 11px 24px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: 1px solid var(--pal-champagne);
+      box-shadow: 0 5px 15px rgba(47, 77, 77, 0.25);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--pal-forest);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(47, 77, 77, 0.34);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--pal-pine);
+      border: 1.5px solid var(--pal-pine);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: var(--sage-light);
+      color: var(--pal-forest-text);
+    }
+
+    /* QR CODE */
+    .qr-box {
+      background: #FFFFFF;
+      padding: 14px;
+      border: 1px solid var(--border-sage);
+      display: inline-block;
+      border-radius: 14px;
+      margin: 16px 0;
+      box-shadow: 0 6px 16px rgba(47, 77, 77, 0.12);
+    }
+
+    .qr-box img {
+      width: 145px;
+      height: 145px;
+      display: block;
+    }
+
+    /* MODAL CONFIRMACIÓN */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 52, 52, 0.65);
+      backdrop-filter: blur(3px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      padding: 30px 24px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      border: 1px solid var(--border-sage);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .form-group {
+      margin: 16px 0;
+      text-align: left;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      color: var(--pal-pine);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border-sage);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-cream);
+    }
+
+    .form-group select:focus,
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--pal-forest);
+      background: #FFFFFF;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 16px 0 8px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PÉTALOS Y HOJAS FLOTANTES -->
+  <canvas id="petalCanvas"></canvas>
+
+  <!-- BOTÓN DE MÚSICA -->
+  <div class="music-btn" id="musicBtn" title="Música"><i class="fa-solid fa-music"></i></div>
+  <audio id="bgMusic" loop src="https://lamtznetwork.com/media/musica"></audio>
+
+  <!-- SOBRE ANIMADO DE BIENVENIDA -->
+  <div class="envelope-screen" id="envelopeScreen">
+    <p class="envelope-top-heading">EL COMIENZO<br>DE NUESTRO NUEVO CAPÍTULO</p>
+
+    <div class="envelope-wrapper" id="envelope">
+      <div class="envelope-pocket"></div>
+      <div class="envelope-bottom-fold"></div>
+      <div class="envelope-flap"></div>
+
+      <!-- Nombres caligráficos sobre la solapa -->
+      <div class="envelope-names-on-flap">
+        <span style="color: #E2F0B6;">Ubaldi</span> &amp; <span style="color: #F0D699;">Marí</span>
+      </div>
+
+      <!-- RAMO FLORAL ESQUINA INFERIOR IZQUIERDA -->
+      <svg class="floral-bottom-left" viewBox="0 0 180 230" fill="none">
+        <path d="M22 222 C35 165, 58 105, 88 28" stroke="#F0D699" stroke-width="1.3" stroke-linecap="round" />
+        <path d="M28 220 C52 175, 82 142, 128 118" stroke="#F0D699" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M20 218 C25 145, 32 95, 42 42" stroke="#D8DFD1" stroke-width="1.1" stroke-linecap="round" />
+        <path d="M48 155 C68 148, 86 146, 108 154" stroke="#F0D699" stroke-width="1" stroke-linecap="round" />
+
+        <ellipse cx="64" cy="72" rx="10" ry="4.5" transform="rotate(-48 64 72)" fill="#899E51" />
+        <ellipse cx="78" cy="52" rx="9" ry="4" transform="rotate(-35 78 52)" fill="#DCE5D5" />
+        <ellipse cx="38" cy="86" rx="9" ry="4" transform="rotate(-72 38 86)" fill="#4B7550" />
+        <ellipse cx="94" cy="134" rx="11" ry="4.8" transform="rotate(-22 94 134)" fill="#899E51" />
+        <ellipse cx="114" cy="124" rx="9" ry="4" transform="rotate(-15 114 124)" fill="#DCE5D5" />
+        <ellipse cx="52" cy="184" rx="11" ry="5" transform="rotate(-30 52 184)" fill="#4B7550" />
+        <ellipse cx="76" cy="172" rx="10" ry="4.5" transform="rotate(-12 76 172)" fill="#899E51" />
+
+        <circle cx="88" cy="26" r="3.5" fill="#F0D699" />
+        <circle cx="96" cy="36" r="3" fill="#FFFDF9" />
+        <circle cx="42" cy="40" r="3.2" fill="#F0D699" />
+        <circle cx="129" cy="117" r="3.2" fill="#F0D699" />
+        <circle cx="109" cy="154" r="2.8" fill="#FFFDF9" />
+
+        <g transform="translate(56, 104)">
+          <ellipse cx="0" cy="-10" rx="6.5" ry="9" fill="#FFFDF9" />
+          <ellipse cx="9.5" cy="-3" rx="6.5" ry="9" transform="rotate(72 9.5 -3)" fill="#F9F3EB" />
+          <ellipse cx="6" cy="8" rx="6.5" ry="9" transform="rotate(144 6 8)" fill="#FFFDF9" />
+          <ellipse cx="-6" cy="8" rx="6.5" ry="9" transform="rotate(216 -6 8)" fill="#F7EFE5" />
+          <ellipse cx="-9.5" cy="-3" rx="6.5" ry="9" transform="rotate(288 -9.5 -3)" fill="#FFFDF9" />
+          <circle cx="0" cy="0" r="3.8" fill="#F0D699" />
+          <circle cx="0" cy="0" r="1.4" fill="#2F4D4D" />
+        </g>
+
+        <g transform="translate(34, 146)">
+          <ellipse cx="0" cy="-13" rx="8.5" ry="12" fill="#FFFDF9" />
+          <ellipse cx="12.5" cy="-4" rx="8.5" ry="12" transform="rotate(72 12.5 -4)" fill="#F7EFE5" />
+          <ellipse cx="7.5" cy="10.5" rx="8.5" ry="12" transform="rotate(144 7.5 10.5)" fill="#FFFDF9" />
+          <ellipse cx="-7.5" cy="10.5" rx="8.5" ry="12" transform="rotate(216 -7.5 10.5)" fill="#F5ECE0" />
+          <ellipse cx="-12.5" cy="-4" rx="8.5" ry="12" transform="rotate(288 -12.5 -4)" fill="#FFFDF9" />
+          <circle cx="0" cy="0" r="5" fill="#F0D699" />
+          <circle cx="0" cy="0" r="1.8" fill="#2F4D4D" />
+        </g>
+
+        <g transform="translate(76, 146)">
+          <ellipse cx="0" cy="-9" rx="6" ry="8.5" fill="#F9F3EB" />
+          <ellipse cx="8.5" cy="-2.8" rx="6" ry="8.5" transform="rotate(72 8.5 -2.8)" fill="#FFFDF9" />
+          <ellipse cx="5.2" cy="7.2" rx="6" ry="8.5" transform="rotate(144 5.2 7.2)" fill="#F6EDE2" />
+          <ellipse cx="-5.2" cy="7.2" rx="6" ry="8.5" transform="rotate(216 -5.2 7.2)" fill="#FFFDF9" />
+          <ellipse cx="-8.5" cy="-2.8" rx="6" ry="8.5" transform="rotate(288 -8.5 -2.8)" fill="#F9F3EB" />
+          <circle cx="0" cy="0" r="3.4" fill="#F0D699" />
+          <circle cx="0" cy="0" r="1.4" fill="#2F4D4D" />
+        </g>
+
+        <g transform="translate(30, 198)">
+          <ellipse cx="0" cy="-7" rx="5" ry="7" fill="#FFFDF9" />
+          <ellipse cx="6.6" cy="-2" rx="5" ry="7" transform="rotate(72 6.6 -2)" fill="#F6EDE2" />
+          <ellipse cx="4" cy="5.6" rx="5" ry="7" transform="rotate(144 4 5.6)" fill="#FFFDF9" />
+          <ellipse cx="-4" cy="5.6" rx="5" ry="7" transform="rotate(216 -4 5.6)" fill="#F6EDE2" />
+          <ellipse cx="-6.6" cy="-2" rx="5" ry="7" transform="rotate(288 -6.6 -2)" fill="#FFFDF9" />
+          <circle cx="0" cy="0" r="2.8" fill="#F0D699" />
+        </g>
+      </svg>
+
+      <!-- RAMO FLORAL ESQUINA SUPERIOR DERECHA -->
+      <svg class="floral-top-right" viewBox="0 0 150 170" fill="none">
+        <path d="M138 8 C124 42, 108 78, 86 122" stroke="#F0D699" stroke-width="1.2" stroke-linecap="round" />
+        <path d="M134 12 C110 32, 88 52, 65 76" stroke="#F0D699" stroke-width="1.1" stroke-linecap="round" />
+        <path d="M140 16 C135 55, 130 92, 122 132" stroke="#D8DFD1" stroke-width="1.1" stroke-linecap="round" />
+
+        <ellipse cx="102" cy="40" rx="9" ry="4" transform="rotate(-35 102 40)" fill="#899E51" />
+        <ellipse cx="84" cy="56" rx="8.5" ry="3.8" transform="rotate(-42 84 56)" fill="#DCE5D5" />
+        <ellipse cx="128" cy="76" rx="9" ry="4" transform="rotate(75 128 76)" fill="#4B7550" />
+        <ellipse cx="96" cy="104" rx="8.5" ry="3.8" transform="rotate(52 96 104)" fill="#899E51" />
+
+        <circle cx="64" cy="77" r="3" fill="#F0D699" />
+        <circle cx="85" cy="124" r="3.2" fill="#FFFDF9" />
+        <circle cx="122" cy="134" r="2.8" fill="#F0D699" />
+
+        <g transform="translate(120, 32)">
+          <ellipse cx="0" cy="-9.5" rx="6.5" ry="9" fill="#FFFDF9" />
+          <ellipse cx="9" cy="-3" rx="6.5" ry="9" transform="rotate(72 9 -3)" fill="#F7EFE5" />
+          <ellipse cx="5.5" cy="7.5" rx="6.5" ry="9" transform="rotate(144 5.5 7.5)" fill="#FFFDF9" />
+          <ellipse cx="-5.5" cy="7.5" rx="6.5" ry="9" transform="rotate(216 -5.5 7.5)" fill="#F6EDE2" />
+          <ellipse cx="-9" cy="-3" rx="6.5" ry="9" transform="rotate(288 -9 -3)" fill="#FFFDF9" />
+          <circle cx="0" cy="0" r="3.8" fill="#F0D699" />
+          <circle cx="0" cy="0" r="1.5" fill="#2F4D4D" />
+        </g>
+
+        <g transform="translate(76, 86)">
+          <ellipse cx="0" cy="-8" rx="5.5" ry="7.8" fill="#FFFDF9" />
+          <ellipse cx="7.6" cy="-2.5" rx="5.5" ry="7.8" transform="rotate(72 7.6 -2.5)" fill="#F9F3EB" />
+          <ellipse cx="4.7" cy="6.5" rx="5.5" ry="7.8" transform="rotate(144 4.7 6.5)" fill="#FFFDF9" />
+          <ellipse cx="-4.7" cy="6.5" rx="5.5" ry="7.8" transform="rotate(216 -4.7 6.5)" fill="#F6EDE2" />
+          <ellipse cx="-7.6" cy="-2.5" rx="5.5" ry="7.8" transform="rotate(288 -7.6 -2.5)" fill="#FFFDF9" />
+          <circle cx="0" cy="0" r="3.2" fill="#F0D699" />
+          <circle cx="0" cy="0" r="1.2" fill="#2F4D4D" />
+        </g>
+
+        <g transform="translate(114, 102)">
+          <ellipse cx="0" cy="-9" rx="6" ry="8.5" fill="#F9F3EB" />
+          <ellipse cx="8.5" cy="-2.8" rx="6" ry="8.5" transform="rotate(72 8.5 -2.8)" fill="#FFFDF9" />
+          <ellipse cx="5.2" cy="7.2" rx="6" ry="8.5" transform="rotate(144 5.2 7.2)" fill="#F6EDE2" />
+          <ellipse cx="-5.2" cy="7.2" rx="6" ry="8.5" transform="rotate(216 -5.2 7.2)" fill="#FFFDF9" />
+          <ellipse cx="-8.5" cy="-2.8" rx="6" ry="8.5" transform="rotate(288 -8.5 -2.8)" fill="#F9F3EB" />
+          <circle cx="0" cy="0" r="3.5" fill="#F0D699" />
+          <circle cx="0" cy="0" r="1.2" fill="#2F4D4D" />
+        </g>
+      </svg>
+
+      <!-- Sello de Lacre Champagne/Dorado -->
+      <div class="wax-seal" id="sealBtn">U&amp;M</div>
+    </div>
+
+    <p class="envelope-bottom-cta">HAZ CLIC EN EL SOBRE PARA ABRIR</p>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="container" id="mainContainer">
+
+    <!-- 1. PORTADA: FRASE ARRIBA + NOMBRES DE LOS NOVIOS ABAJO + FOTO PRINCIPAL -->
+    <div class="card">
+      <svg class="botanical-corner botanical-top-right" viewBox="0 0 120 120" fill="none">
+        <path d="M112 10 C82 26, 56 52, 34 98" stroke="#4B7550" stroke-width="1.5" stroke-linecap="round" />
+        <ellipse cx="76" cy="34" rx="14" ry="5.5" transform="rotate(-35 76 34)" fill="#899E51" />
+        <ellipse cx="56" cy="56" rx="13" ry="5" transform="rotate(-45 56 56)" fill="#4B7550" />
+        <ellipse cx="94" cy="48" rx="11" ry="4.5" transform="rotate(15 94 48)" fill="#F0D699" />
+        <circle cx="42" cy="84" r="7" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+        <circle cx="42" cy="84" r="2.5" fill="#F0D699" />
+      </svg>
+
+      <!-- Rama floral lateral -->
+      <svg class="botanical-side-right" viewBox="0 0 100 180" fill="none">
+        <path d="M88 12 C62 48, 48 92, 58 166" stroke="#4B7550" stroke-width="1.5" stroke-linecap="round" />
+        <ellipse cx="66" cy="46" rx="13" ry="5" transform="rotate(-28 66 46)" fill="#899E51" />
+        <ellipse cx="44" cy="64" rx="12" ry="4.5" transform="rotate(-48 44 64)" fill="#F0D699" />
+        <ellipse cx="72" cy="92" rx="13" ry="5" transform="rotate(24 72 92)" fill="#4B7550" />
+        <ellipse cx="42" cy="116" rx="12" ry="4.5" transform="rotate(-34 42 116)" fill="#899E51" />
+        <circle cx="54" cy="82" r="7.5" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+        <circle cx="54" cy="82" r="2.6" fill="#F0D699" />
+        <circle cx="62" cy="134" r="6.5" fill="#FFFDF9" stroke="#4B7550" stroke-width="1.1" />
+        <circle cx="62" cy="134" r="2.2" fill="#F0D699" />
+      </svg>
+
+      <div class="subtitle">¡Nos Casamos!</div>
+
+      <p class="verse">
+        “Con la bendición de Dios nuestro amor ha crecido; dos caminos se cruzaron y dos historias se unieron trazando
+        un mismo sendero para amarnos y caminar juntos para siempre.”
+      </p>
+
+      <!-- Nombres de los novios debajo de la frase -->
+      <div class="couple-names-block">
+        <h1 class="couple-script-name groom-name">Ubaldi</h1>
+        <div class="couple-divider-line">
+          <span class="couple-amp">&amp;</span>
+        </div>
+        <div class="couple-script-name bride-name">Marí</div>
+      </div>
+
+      <div class="hero-photo-stage">
+        <svg class="hero-leaf-accent" viewBox="0 0 80 80" fill="none">
+          <path d="M10 70 C24 48, 44 28, 68 12" stroke="#2F4D4D" stroke-width="1.5" stroke-linecap="round" />
+          <ellipse cx="30" cy="48" rx="12" ry="4.8" transform="rotate(-42 30 48)" fill="#899E51" />
+          <ellipse cx="48" cy="28" rx="11" ry="4.4" transform="rotate(-35 48 28)" fill="#4B7550" />
+          <ellipse cx="20" cy="32" rx="9" ry="3.8" transform="rotate(-70 20 32)" fill="#F0D699" />
+          <circle cx="58" cy="18" r="6.5" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+          <circle cx="58" cy="18" r="2.2" fill="#F0D699" />
+        </svg>
+        <div class="photo-leaf-badge"><i class="fa-solid fa-seedling"></i></div>
+        <div class="hero-photo-frame">
+          <img src="https://lamtznetwork.com/digital/img/juntos.jpeg" alt="Ubaldi y Marí">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. RESERVA LA FECHA (CALENDARIO VISUAL ABRIL 2027) -->
+    <div class="card">
+      <svg class="botanical-corner botanical-bottom-left" viewBox="0 0 120 120" fill="none">
+        <path d="M110 10 C80 25, 55 50, 35 95" stroke="#4B7550" stroke-width="1.5" stroke-linecap="round" />
+        <ellipse cx="75" cy="34" rx="14" ry="5.5" transform="rotate(-35 75 34)" fill="#899E51" />
+        <ellipse cx="56" cy="56" rx="13" ry="5" transform="rotate(-45 56 56)" fill="#4B7550" />
+        <circle cx="88" cy="24" r="6.5" fill="#FFFDF9" stroke="#B59245" stroke-width="1.1" />
+        <circle cx="88" cy="24" r="2.2" fill="#F0D699" />
+      </svg>
+
+      <div class="script-title">Reserva la fecha</div>
+      <div class="calendar-month">ABRIL 2027</div>
+
+      <div class="calendar-grid">
+        <div class="cal-weekday">Lun</div>
+        <div class="cal-weekday">Mar</div>
+        <div class="cal-weekday">Mié</div>
+        <div class="cal-weekday">Jue</div>
+        <div class="cal-weekday">Vie</div>
+        <div class="cal-weekday">Sáb</div>
+        <div class="cal-weekday">Dom</div>
+
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day empty"></div>
+        <div class="cal-day">1</div>
+        <div class="cal-day">2</div>
+        <div class="cal-day">3</div>
+        <div class="cal-day">4</div>
+
+        <div class="cal-day">5</div>
+        <div class="cal-day">6</div>
+        <div class="cal-day">7</div>
+        <div class="cal-day">8</div>
+        <div class="cal-day">9</div>
+        <div class="cal-day wedding-day">
+          <svg viewBox="0 0 32 32">
+            <path
+              d="M16 28.5C16 28.5 3 20.2 3 11.2C3 7.1 6.2 4 10.1 4C12.5 4 14.7 5.2 16 7.1C17.3 5.2 19.5 4 21.9 4C25.8 4 29 7.1 29 11.2C29 20.2 16 28.5 16 28.5Z" />
+          </svg>
+          10
+        </div>
+        <div class="cal-day">11</div>
+
+        <div class="cal-day">12</div>
+        <div class="cal-day">13</div>
+        <div class="cal-day">14</div>
+        <div class="cal-day">15</div>
+        <div class="cal-day">16</div>
+        <div class="cal-day">17</div>
+        <div class="cal-day">18</div>
+
+        <div class="cal-day">19</div>
+        <div class="cal-day">20</div>
+        <div class="cal-day">21</div>
+        <div class="cal-day">22</div>
+        <div class="cal-day">23</div>
+        <div class="cal-day">24</div>
+        <div class="cal-day">25</div>
+
+        <div class="cal-day">26</div>
+        <div class="cal-day">27</div>
+        <div class="cal-day">28</div>
+        <div class="cal-day">29</div>
+        <div class="cal-day">30</div>
+      </div>
+
+      <!-- Contador Regresivo -->
+      <div class="timer-wrapper">
+        <div class="timer-caption">La espera termina en</div>
+        <div class="timer-container" id="timer">
+          <div class="time-block">
+            <div class="time-number" id="days">00</div>
+            <div class="time-label">Días</div>
+          </div>
+          <div class="time-block">
+            <div class="time-number" id="hours">00</div>
+            <div class="time-label">Horas</div>
+          </div>
+          <div class="time-block">
+            <div class="time-number" id="minutes">00</div>
+            <div class="time-label">Min</div>
+          </div>
+          <div class="time-block">
+            <div class="time-number" id="seconds">00</div>
+            <div class="time-label">Seg</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. NUESTROS PADRES Y PADRINOS -->
+    <div class="card">
+      <svg class="botanical-corner botanical-top-right" viewBox="0 0 120 120" fill="none">
+        <path d="M110 10 C80 25, 55 50, 35 95" stroke="#4B7550" stroke-width="1.5" stroke-linecap="round" />
+        <ellipse cx="75" cy="34" rx="14" ry="5.5" transform="rotate(-35 75 34)" fill="#899E51" />
+        <ellipse cx="56" cy="56" rx="13" ry="5" transform="rotate(-45 56 56)" fill="#4B7550" />
+        <circle cx="92" cy="44" r="6" fill="#FFFDF9" stroke="#B59245" stroke-width="1.1" />
+        <circle cx="92" cy="44" r="2" fill="#F0D699" />
+      </svg>
+
+      <div class="script-title">Con la bendición de</div>
+      <div class="section-divider"><i class="fa-solid fa-leaf"></i></div>
+
+      <div class="family-block bride-side">
+        <p class="family-group-label"><i class="fa-solid fa-spa"></i> Padres de la Novia</p>
+        <ul class="names-list">
+          <li>Ma. Guadalupe Castro Arias</li>
+        </ul>
+      </div>
+
+      <div class="family-block groom-side">
+        <p class="family-group-label"><i class="fa-solid fa-seedling"></i> Padres del Novio</p>
+        <ul class="names-list">
+          <li>Benjamín Aguilar Romero</li>
+          <li>Esperanza Mendiola Martínez</li>
+        </ul>
+      </div>
+
+      <div class="script-title" style="margin-top: 26px; font-size: 2.2rem;">Padrinos de Velación</div>
+      <div class="section-divider"><i class="fa-solid fa-heart"></i></div>
+      <ul class="names-list">
+        <li style="color: var(--text-dark);">Julio Castro Arias</li>
+        <li style="color: var(--text-dark);">Romelia Reyes de la Cruz</li>
+      </ul>
+    </div>
+
+    <!-- 4. ITINERARIO CON ICONOS FINOS -->
+    <div class="card">
+      <svg class="botanical-side-right" viewBox="0 0 100 180" fill="none">
+        <path d="M88 12 C62 48, 48 92, 58 166" stroke="#4B7550" stroke-width="1.5" stroke-linecap="round" />
+        <ellipse cx="66" cy="46" rx="13" ry="5" transform="rotate(-28 66 46)" fill="#899E51" />
+        <ellipse cx="44" cy="64" rx="12" ry="4.5" transform="rotate(-48 44 64)" fill="#F0D699" />
+        <ellipse cx="72" cy="92" rx="13" ry="5" transform="rotate(24 72 92)" fill="#4B7550" />
+        <circle cx="54" cy="82" r="7" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+        <circle cx="54" cy="82" r="2.4" fill="#F0D699" />
+      </svg>
+
+      <div class="subtitle">SÁBADO • 10 DE ABRIL DE 2027</div>
+      <div class="script-title">Itinerario</div>
+      <div class="section-divider"><i class="fa-regular fa-clock"></i></div>
+
+      <div class="event-item">
+        <svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="#2F4D4D" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 6v10M28 10h8" />
+          <path d="M22 26l10-10 10 10" />
+          <path d="M14 36l8-6v24H14V36zM50 36l-8-6v24h8V36z" />
+          <path d="M22 26h20v28H22V26z" />
+          <path d="M28 54V42a4 4 0 0 1 8 0v12" />
+        </svg>
+        <div class="event-title-script">Ceremonia Religiosa</div>
+        <div class="event-place">Parroquia San Juan Bautista</div>
+        <div class="event-time">Maravatío, Michoacán • 1:00 PM</div>
+        <a href="https://maps.google.com/?q=Parroquia+San+Juan+Bautista+Maravatio+Michoacan" target="_blank"
+          class="btn">
+          <i class="fa-solid fa-location-dot"></i> Ver Mapa
+        </a>
+      </div>
+
+      <div class="event-item">
+        <svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="#2F4D4D" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 14h10l-2 15a5 5 0 0 1-10 0l-2-15h4z" />
+          <path d="M21 34v14M16 48h10" />
+          <path d="M38 14h10l-2 15a5 5 0 0 1-10 0l-2-15h4z" />
+          <path d="M41 34v14M36 48h10" />
+          <path d="M32 8v4M27 10l2 2M37 10l-2 2" />
+        </svg>
+        <div class="event-title-script">Recepción</div>
+        <div class="event-place">Salón “Los Faroles”</div>
+        <div class="event-time">Apertura del Salón • 3:30 PM</div>
+        <a href="https://maps.google.com/?q=Salon+Los+Faroles+Maravatio+Michoacan" target="_blank" class="btn">
+          <i class="fa-solid fa-location-dot"></i> Ver Mapa
+        </a>
+      </div>
+
+      <div class="event-item">
+        <svg class="line-icon" viewBox="0 0 64 64" fill="none" stroke="#2F4D4D" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="26" cy="36" r="11" />
+          <circle cx="38" cy="36" r="11" />
+          <path d="M26 25l-4-6h8l-4 6z" />
+        </svg>
+        <div class="event-title-script">Boda al Civil</div>
+        <div class="event-place">Salón “Los Faroles”</div>
+        <div class="event-time">Hora • 5:00 PM</div>
+      </div>
+    </div>
+
+    <!-- 5. NUESTRA HISTORIA / GALERÍA DE FOTOS CON ARREGLOS FLORALES -->
+    <div class="card">
+      <svg class="botanical-corner botanical-top-right" viewBox="0 0 120 120" fill="none">
+        <path d="M110 10 C80 25, 55 50, 35 95" stroke="#4B7550" stroke-width="1.5" stroke-linecap="round" />
+        <ellipse cx="75" cy="34" rx="14" ry="5.5" transform="rotate(-35 75 34)" fill="#899E51" />
+        <ellipse cx="56" cy="56" rx="13" ry="5" transform="rotate(-45 56 56)" fill="#4B7550" />
+        <circle cx="44" cy="82" r="6.5" fill="#FFFDF9" stroke="#B59245" stroke-width="1.1" />
+        <circle cx="44" cy="82" r="2.2" fill="#F0D699" />
+      </svg>
+
+      <div class="script-title">Nuestros Momentos</div>
+      <div class="gallery-header-floral">
+        <svg width="220" height="30" viewBox="0 0 220 30" fill="none">
+          <path d="M16 15 C58 15, 80 15, 98 15" stroke="#4B7550" stroke-width="1.1" />
+          <path d="M122 15 C140 15, 162 15, 204 15" stroke="#4B7550" stroke-width="1.1" />
+          <ellipse cx="44" cy="11" rx="8.5" ry="3.5" transform="rotate(-18 44 11)" fill="#899E51" />
+          <ellipse cx="66" cy="19" rx="8.5" ry="3.5" transform="rotate(16 66 19)" fill="#4B7550" />
+          <ellipse cx="154" cy="11" rx="8.5" ry="3.5" transform="rotate(18 154 11)" fill="#899E51" />
+          <ellipse cx="176" cy="19" rx="8.5" ry="3.5" transform="rotate(-16 176 19)" fill="#4B7550" />
+          <circle cx="110" cy="15" r="6" fill="#FFFDF9" stroke="#B59245" stroke-width="1.1" />
+          <circle cx="110" cy="15" r="2.4" fill="#F0D699" />
+        </svg>
+      </div>
+      <p class="editorial-serif" style="font-size: 18px; font-weight: 600; color: var(--text-muted); margin-bottom: 14px;">
+        Cada instante juntos nos ha traído hasta este gran día.
+      </p>
+
+      <div class="photo-grid">
+        <!-- TARJETA 1 -->
+        <div class="polaroid-card">
+          <svg class="card-floral-spray spray-tl" viewBox="0 0 80 80" fill="none">
+            <path d="M8 68 C20 46, 36 28, 56 12" stroke="#2F4D4D" stroke-width="1.4" stroke-linecap="round" />
+            <ellipse cx="24" cy="44" rx="10" ry="4.2" transform="rotate(-40 24 44)" fill="#899E51" />
+            <ellipse cx="38" cy="28" rx="9" ry="3.8" transform="rotate(-32 38 28)" fill="#4B7550" />
+            <ellipse cx="16" cy="30" rx="8" ry="3.5" transform="rotate(-72 16 30)" fill="#2F4D4D" />
+            <circle cx="48" cy="18" r="7" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+            <circle cx="48" cy="18" r="2.5" fill="#F0D699" />
+            <circle cx="58" cy="11" r="3" fill="#F0D699" />
+          </svg>
+          <div class="photo-card">
+            <img src="https://lamtznetwork.com/digital/img/rec1.jpeg" alt="Recuerdo 1 Ubaldi y María Del Carmen">
+          </div>
+          <div class="polaroid-label">Nuestro inicio</div>
+          <div class="polaroid-sub">✦ RECUERDO 01 ✦</div>
+        </div>
+
+        <!-- TARJETA 2 -->
+        <div class="polaroid-card">
+          <svg class="card-floral-spray spray-br" viewBox="0 0 80 80" fill="none">
+            <path d="M8 68 C20 46, 36 28, 56 12" stroke="#2F4D4D" stroke-width="1.4" stroke-linecap="round" />
+            <ellipse cx="24" cy="44" rx="10" ry="4.2" transform="rotate(-40 24 44)" fill="#899E51" />
+            <ellipse cx="38" cy="28" rx="9" ry="3.8" transform="rotate(-32 38 28)" fill="#4B7550" />
+            <circle cx="48" cy="18" r="7" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+            <circle cx="48" cy="18" r="2.5" fill="#F0D699" />
+            <circle cx="30" cy="54" r="4.5" fill="#F0D699" stroke="#4B7550" stroke-width="1" />
+          </svg>
+          <div class="photo-card">
+            <img src="https://lamtznetwork.com/digital/img/rec2.jpeg" alt="Recuerdo 2 Ubaldi y María Del Carmen">
+          </div>
+          <div class="polaroid-label">Risas y sueños</div>
+          <div class="polaroid-sub">✦ RECUERDO 02 ✦</div>
+        </div>
+
+        <!-- TARJETA 3 -->
+        <div class="polaroid-card">
+          <svg class="card-floral-spray spray-tl" viewBox="0 0 80 80" fill="none">
+            <path d="M8 68 C20 46, 36 28, 56 12" stroke="#2F4D4D" stroke-width="1.4" stroke-linecap="round" />
+            <ellipse cx="24" cy="44" rx="10" ry="4.2" transform="rotate(-40 24 44)" fill="#899E51" />
+            <ellipse cx="38" cy="28" rx="9" ry="3.8" transform="rotate(-32 38 28)" fill="#4B7550" />
+            <circle cx="48" cy="18" r="7" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+            <circle cx="48" cy="18" r="2.5" fill="#F0D699" />
+            <circle cx="20" cy="56" r="4" fill="#F0D699" />
+          </svg>
+          <div class="photo-card">
+            <img src="https://lamtznetwork.com/digital/img/rec3.jpeg" alt="Recuerdo 3 Ubaldi y María Del Carmen">
+          </div>
+          <div class="polaroid-label">Complicidad</div>
+          <div class="polaroid-sub">✦ RECUERDO 03 ✦</div>
+        </div>
+
+        <!-- TARJETA 4 -->
+        <div class="polaroid-card">
+          <svg class="card-floral-spray spray-br" viewBox="0 0 80 80" fill="none">
+            <path d="M8 68 C20 46, 36 28, 56 12" stroke="#2F4D4D" stroke-width="1.4" stroke-linecap="round" />
+            <ellipse cx="24" cy="44" rx="10" ry="4.2" transform="rotate(-40 24 44)" fill="#899E51" />
+            <ellipse cx="38" cy="28" rx="9" ry="3.8" transform="rotate(-32 38 28)" fill="#4B7550" />
+            <ellipse cx="16" cy="30" rx="8" ry="3.5" transform="rotate(-72 16 30)" fill="#2F4D4D" />
+            <circle cx="48" cy="18" r="7" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+            <circle cx="48" cy="18" r="2.5" fill="#F0D699" />
+          </svg>
+          <div class="photo-card">
+            <img src="https://lamtznetwork.com/digital/img/rec4.jpeg" alt="Recuerdo 4 Ubaldi y María Del Carmen">
+          </div>
+          <div class="polaroid-label">Caminando juntos</div>
+          <div class="polaroid-sub">✦ RECUERDO 04 ✦</div>
+        </div>
+
+        <!-- TARJETA 5 -->
+        <div class="polaroid-card">
+          <svg class="card-floral-spray spray-tl" viewBox="0 0 80 80" fill="none">
+            <path d="M8 68 C20 46, 36 28, 56 12" stroke="#2F4D4D" stroke-width="1.4" stroke-linecap="round" />
+            <ellipse cx="24" cy="44" rx="10" ry="4.2" transform="rotate(-40 24 44)" fill="#899E51" />
+            <ellipse cx="38" cy="28" rx="9" ry="3.8" transform="rotate(-32 38 28)" fill="#4B7550" />
+            <circle cx="48" cy="18" r="7" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+            <circle cx="48" cy="18" r="2.5" fill="#F0D699" />
+            <circle cx="58" cy="11" r="3" fill="#F0D699" />
+          </svg>
+          <div class="photo-card">
+            <img src="https://lamtznetwork.com/digital/img/rec5.jpeg" alt="Recuerdo 5 Ubaldi y María Del Carmen">
+          </div>
+          <div class="polaroid-label">Un mismo rumbo</div>
+          <div class="polaroid-sub">✦ RECUERDO 05 ✦</div>
+        </div>
+
+        <!-- TARJETA 6 -->
+        <div class="polaroid-card">
+          <svg class="card-floral-spray spray-br" viewBox="0 0 80 80" fill="none">
+            <path d="M8 68 C20 46, 36 28, 56 12" stroke="#2F4D4D" stroke-width="1.4" stroke-linecap="round" />
+            <ellipse cx="24" cy="44" rx="10" ry="4.2" transform="rotate(-40 24 44)" fill="#899E51" />
+            <ellipse cx="38" cy="28" rx="9" ry="3.8" transform="rotate(-32 38 28)" fill="#4B7550" />
+            <ellipse cx="16" cy="30" rx="8" ry="3.5" transform="rotate(-72 16 30)" fill="#2F4D4D" />
+            <circle cx="48" cy="18" r="7" fill="#FFFDF9" stroke="#B59245" stroke-width="1.2" />
+            <circle cx="48" cy="18" r="2.5" fill="#F0D699" />
+            <circle cx="30" cy="54" r="4.5" fill="#F0D699" stroke="#4B7550" stroke-width="1" />
+          </svg>
+          <div class="photo-card">
+            <img src="https://lamtznetwork.com/digital/img/rec6.jpeg" alt="Recuerdo 6 Ubaldi y María Del Carmen">
+          </div>
+          <div class="polaroid-label">Para siempre</div>
+          <div class="polaroid-sub">✦ RECUERDO 06 ✦</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. CONFIRMACIÓN DE ASISTENCIA -->
+    <div class="card">
+      <div class="script-title">Confirma tu asistencia</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); font-weight: 500; margin: 8px 0 20px; line-height: 1.6;">
+        Para nosotros es muy importante contar con tu presencia. Por favor confírmanos cuántos pases reservar.
+      </p>
+      <button class="btn" id="openRsvpBtn">
+        <i class="fa-brands fa-whatsapp" style="font-size: 16px;"></i> Confirmar por WhatsApp
+      </button>
+    </div>
+
+    <!-- 7. ÁLBUM COMPARTIDO QR -->
+    <div class="card">
+      <svg class="botanical-corner botanical-bottom-left" viewBox="0 0 120 120" fill="none">
+        <path d="M110 10 C80 25, 55 50, 35 95" stroke="#4B7550" stroke-width="1.5" stroke-linecap="round" />
+        <ellipse cx="75" cy="34" rx="14" ry="5.5" transform="rotate(-35 75 34)" fill="#899E51" />
+        <ellipse cx="56" cy="56" rx="13" ry="5" transform="rotate(-45 56 56)" fill="#4B7550" />
+        <circle cx="88" cy="24" r="6" fill="#FFFDF9" stroke="#B59245" stroke-width="1.1" />
+        <circle cx="88" cy="24" r="2" fill="#F0D699" />
+      </svg>
+
+      <div class="script-title">Álbum Compartido</div>
+      <p style="font-size: 13.5px; color: var(--text-muted); font-weight: 500; line-height: 1.6;">
+        ¡Ayúdanos a capturar cada momento! Escanea el código QR o toca el botón para subir tus fotos y videos de la
+        fiesta.
+      </p>
+
+      <div class="qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&color=2F4D4D&data=https://docs.google.com/forms/d/e/1FAIpQLSeIR0neiPcEpCHKnttzQdxLvFmuygREPFKFjWSh94h_EgjInQ/viewform?usp=publish-editor"
+          alt="QR Álbum Fotos">
+      </div>
+
+      <br>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeIR0neiPcEpCHKnttzQdxLvFmuygREPFKFjWSh94h_EgjInQ/viewform?usp=publish-editor" target="_blank" class="btn btn-outline">
+        <i class="fa-solid fa-camera-retro"></i> Subir Fotos o Videos
+      </a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p class="cursive" style="font-size: 1.95rem; margin-bottom: 4px;">
+        <span class="groom-name" style="font-family: 'Great Vibes', cursive; font-size: 2.1rem; font-weight: 400;">Ubaldi</span>
+        <span style="color: var(--gold-dark);">&amp;</span>
+        <span class="bride-name" style="font-family: 'Great Vibes', cursive; font-size: 2.1rem; font-weight: 400;">María Del Carmen</span>
+      </p>
+      <p>10 • 04 • 2027 • Maravatío, Michoacán</p>
+    </div>
+
+  </div>
+
+  <!-- MODAL FORMULARIO DE CONFIRMACIÓN -->
+  <div class="modal-overlay" id="rsvpModal">
+    <div class="modal-box">
+      <div class="script-title" style="font-size: 2.2rem;">Confirmar Pases</div>
+      <p style="font-size: 12.5px; color: var(--text-muted); font-weight: 500; margin-bottom: 12px;">Completa tus datos para enviar tu
+        confirmación</p>
+
+      <div class="form-group">
+        <label>Nombre de la Familia o Invitado:</label>
+        <input type="text" id="guestName" placeholder="Ej. Familia Aguilar / Juan Pérez">
+      </div>
+
+      <div class="form-group">
+        <label>Número de Asistentes:</label>
+        <select id="passCount">
+          <option value="1 Persona">1 Persona (Pase Individual)</option>
+          <option value="2 Personas">2 Personas (Pareja)</option>
+          <option value="Familia (3 a 4 pers.)">Familia (3 - 4 personas)</option>
+          <option value="Familia Numerosa (5+ pers.)">Familia (5+ personas)</option>
+        </select>
+      </div>
+
+      <button class="btn" id="sendRsvp" style="width: 100%; margin-top: 10px;">
+        <i class="fa-brands fa-whatsapp" style="font-size: 16px;"></i> Enviar Confirmación
+      </button>
+      <br><br>
+      <span id="closeModal"
+        style="font-size: 12.5px; font-weight: 500; color: var(--text-muted); cursor: pointer; text-decoration: underline;">Cancelar</span>
+    </div>
+  </div>
+
+  <script>
+    // 1. ANIMACIÓN DEL SOBRE
+    const envelope = document.getElementById('envelope');
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const mainContainer = document.getElementById('mainContainer');
+    const bgMusic = document.getElementById('bgMusic');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('open');
+      bgMusic.play().catch(() => { });
+      setTimeout(() => {
+        envelopeScreen.style.opacity = '0';
+        envelopeScreen.style.visibility = 'hidden';
+        mainContainer.classList.add('visible');
+      }, 850);
+    });
+
+    // 2. CONTROL DE MÚSICA
+    const musicBtn = document.getElementById('musicBtn');
+    musicBtn.addEventListener('click', () => {
+      if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+      } else {
+        bgMusic.pause();
+        musicBtn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
+      }
+    });
+
+    // 3. CONTADOR REGRESIVO (10 Abril 2027 - 1:00 PM)
+    const weddingDate = new Date('April 10, 2027 13:00:00').getTime();
+    function updateTimer() {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+
+      if (diff > 0) {
+        document.getElementById('days').innerText = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, '0');
+        document.getElementById('hours').innerText = String(Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+        document.getElementById('minutes').innerText = String(Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+        document.getElementById('seconds').innerText = String(Math.floor((diff % (1000 * 60)) / 1000)).padStart(2, '0');
+      }
+    }
+    setInterval(updateTimer, 1000);
+    updateTimer();
+
+    // 4. MODAL WHATSAPP
+    const rsvpModal = document.getElementById('rsvpModal');
+    document.getElementById('openRsvpBtn').onclick = () => rsvpModal.classList.add('active');
+    document.getElementById('closeModal').onclick = () => rsvpModal.classList.remove('active');
+
+    document.getElementById('sendRsvp').onclick = () => {
+      const name = document.getElementById('guestName').value.trim() || 'Invitado';
+      const passes = document.getElementById('passCount').value;
+      const phone = '5214471168470';
+      const rawText = `¡Hola! Confirmamos nuestra asistencia a la boda de Ubaldi y María Del Carmen.\n\n*Nombre:* ${name}\n*Pases:* ${passes}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(rawText)}`, '_blank');
+      rsvpModal.classList.remove('active');
+    };
+
+    // 5. HOJITAS DE OLIVO / PÉTALOS Y FLORES EN CANVAS
+    const canvas = document.getElementById('petalCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const paletteLeaves = [
+      'rgba(137, 158, 81, 0.30)',
+      'rgba(75, 117, 80, 0.28)',
+      'rgba(240, 214, 153, 0.48)'
+    ];
+
+    const leaves = Array.from({ length: 28 }, (_, idx) => ({
+      x: Math.random() * width,
+      y: Math.random() * height - height,
+      size: Math.random() * 7 + 5,
+      speedY: Math.random() * 1.1 + 0.6,
+      speedX: Math.random() * 0.7 - 0.35,
+      rotation: Math.random() * 360,
+      rotationSpeed: Math.random() * 1.8 - 0.9,
+      isFlower: idx % 5 === 0,
+      color: paletteLeaves[idx % paletteLeaves.length]
+    }));
+
+    function drawLeaves() {
+      ctx.clearRect(0, 0, width, height);
+      leaves.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+
+        if (p.isFlower) {
+          for (let i = 0; i < 5; i++) {
+            ctx.beginPath();
+            ctx.ellipse(0, -p.size * 0.55, p.size * 0.32, p.size * 0.55, 0, 0, 2 * Math.PI);
+            ctx.fill();
+            ctx.rotate((Math.PI * 2) / 5);
+          }
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.45, 0, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.rotationSpeed;
+
+        if (p.y > height) {
+          p.y = -20;
+          p.x = Math.random() * width;
+        }
+      });
+      requestAnimationFrame(drawLeaves);
+    }
+    drawLeaves();
+  </script>
+</body>
+</html>
